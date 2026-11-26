@@ -1,25 +1,36 @@
-import logo from './logo.svg';
+import React, { Component } from 'react';
+import ListaRecursos from './components/ListaRecursos';
+import insigniaColegio from './assets/insignia.jpg';
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  render() {
+    return (
+      <div className="app-wrapper">
+        <header className="encabezado-institucional">
+          <div className="encabezado-contenido">
+            <img
+              src={insigniaColegio}
+              alt="Insignia Colegio Manuel Francisco Correa"
+              className="logo-colegio"
+            />
+            <div className="encabezado-textos">
+              <h1>Colegio Manuel Francisco Correa</h1>
+              <p>Rosario-Centro · Sistema de Solicitud de Recursos Pedagógicos</p>
+            </div>
+          </div>
+        </header>
+
+        <main className="contenido-principal">
+          <ListaRecursos />
+        </main>
+
+        <footer className="pie-pagina">
+          <p>Colegio Manuel Francisco Correa - Rosario-Centro · Coordinación Académica y Recursos CRA</p>
+        </footer>
+      </div>
+    );
+  }
 }
 
 export default App;
