@@ -1,7 +1,9 @@
 import React, { Component } from 'react';
 import ListaRecursos from './components/ListaRecursos';
-import insigniaColegio from './assets/insignia.jpg';
+import FormularioRecurso from './components/FormularioRecurso';
+import insigniaColegio from './assets/insignia.png';
 import './App.css';
+
 
 class App extends Component {
   render() {
@@ -23,6 +25,8 @@ class App extends Component {
 
         <main className="contenido-principal">
           <ListaRecursos />
+          <hr style={{ margin: '30px 0' }} />
+          <FormularioRecurso />
         </main>
 
         <footer className="pie-pagina">
