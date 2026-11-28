@@ -9,7 +9,8 @@
 /coverage
 
 # production
-/build
+/build/
+/colegio-mfc-movil/
 
 # misc
 .DS_Store
