@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+Sistema de Solicitud de Recursos Pedagógicos (CRA) - Colegio Manuel Francisco Correa
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web y móvil desarrollada en React con conexión a Firebase (autenticación y base de datos) y empaquetada para Android mediante Apache Cordov.
+Examen Final IV Bimestre de la asignatura Programación de Componentes.
 
-## Available Scripts
+1. Enlaces del Proyecto
 
-In the project directory, you can run:
+- Aplicación Web (Netlify): https://exaprogcomp.netlify.app/
+- Repositorio GitHub: https://github.com/magegonza-ai/exa_prog_comp
+- Video de Demostración: https://youtu.be/QbYPUPLSkn8
+- Proyecto Firebase: `colegio-mfc-recursos`
+- Archivo APK Android: `C:\proyectos\colegio-mfc-recursos\colegio-mfc-movil\platforms\android\app\release\app-release.apk` 
+Paquete : `cl.colegiomfc.recursos`
+Aplicación: `RecursosMFC`)
 
-### `npm start`
+2. Funcionalidades Implementadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Ejercicio 1: Catálogo de Recursos y Manejo de Estado
+- Encabezado institucional del Colegio Manuel Francisco Correa (Rosario-Centro).
+- Listado dinámico de recursos pedagógicos (`src/components/ListaRecursos.js`) renderizado mediante `.map()` y gestionado con estado local (`this.state` y `this.setState`).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+3. Ejercicio 2: Formulario Validado y Base de Datos
+- Formulario de solicitud de recursos (`src/components/FormularioRecurso.js`) con validaciones en tiempo real usando `simple-react-validator` (campos obligatorios, formato de correo electrónico y cantidades numéricas mínimas).
+- Almacenamiento de solicitudes en Firebase Firestore (colección `registros`) con marca de tiempo del servidor (`serverTimestamp`).
 
-### `npm test`
+4. Ejercicio 3: Diseño Responsivo, Autenticación, Adjuntos y Compilación Móvil
+- Interfaz Responsiva: Estilización de tarjetas, alertas, formularios y botones mediante Bootstrap 5.
+- Autenticación de Usuarios (`src/components/LoginAuth.js`):** Registro, inicio y cierre de sesión con correo electrónico y contraseña mediante Firebase Authentication (`onAuthStateChanged`).
+- Archivos Adjuntos: Carga de imágenes o guías PDF (hasta 750 KB) codificadas en Base64 mediante `FileReader` y guardadas directamente en Firestore.
+- Empaquetado Móvil Android: Compilación de producción (`npm run build`) integrada en Apache Cordova, compilada con Gradle y firmada digitalmente (`app-release.apk`) desde Android Studio.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Estructura del Proyecto
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+colegio-mfc-recursos/
+├── public/
+├── src/
+│   ├── assets/
+│   │   └── insignia.png
+│   ├── components/
+│   │   ├── FormularioRecurso.js
+│   │   ├── ListaRecursos.js
+│   │   └── LoginAuth.js
+│   ├── firebase/
+│   │   └── config.js
+│   ├── App.css
+│   ├── App.js
+│   ├── index.css
+│   └── index.js
+├── .gitignore
+├── package.json
+└── README.md
